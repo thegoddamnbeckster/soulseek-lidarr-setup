@@ -1,0 +1,74 @@
+# slskd Configuration - Example / Template
+# Copy this to your active slskd config location and fill in your values.
+#
+# IMPORTANT: Know where your active config is loaded from.
+# If starting slskd from a batch file with /D "C:\Program Files\slskd",
+# the active config is C:\Program Files\slskd\slskd.yml.
+# Otherwise it loads from %LOCALAPPDATA%\slskd\slskd.yml.
+# See docs/ARCHITECTURE.md for full details.
+
+soulseek:
+  # Your Soulseek network credentials.
+  # If you also use SoulseekQt or another interactive client, create a
+  # SEPARATE dedicated account for slskd to avoid simultaneous login conflicts.
+  username: YOUR_SOULSEEK_USERNAME
+  password: YOUR_SOULSEEK_PASSWORD
+
+  # Port for incoming Soulseek P2P connections. Must be open in your firewall.
+  listen_port: 50300
+
+  distributed:
+    # How many child nodes you accept on the distributed network.
+    child_limit: 25
+
+directories:
+  # Where completed downloads are saved.
+  # This MUST match Lidarr's configured import/download directory.
+  downloads: D:/Downloads/Soulseek
+
+  # Temporary location for in-progress downloads.
+  incomplete: D:/Downloads/Soulseek/_incomplete
+
+shares:
+  # Directories to share on the Soulseek network.
+  # Sharing is required for good Soulseek etiquette.
+  directories:
+    - D:/Music
+  cache:
+    retention: 86400  # 24 hours in seconds
+
+web:
+  ip_address: "0.0.0.0"
+  port: 5030
+  url_base: /
+
+  # CRITICAL: authentication MUST be nested under web: - not at the top level.
+  # Top-level authentication is silently ignored by slskd.
+  authentication:
+    disabled: false
+    username: slskd
+    password: YOUR_WEB_UI_PASSWORD
+
+    api_keys:
+      # Name this whatever you like - it's just a label.
+      soularr:
+        # Generate a random string of 64+ characters.
+        # Example: openssl rand -base64 48
+        key: YOUR_LONG_RANDOM_API_KEY_HERE
+        role: readwrite
+        # CIDR range allowed to use this key. 0.0.0.0/0 = any IP.
+        cidr: 0.0.0.0/0,::/0
+
+logging:
+  level: Information
+
+global:
+  upload:
+    speed_limit: 0   # 0 = unlimited (KB/s)
+  download:
+    speed_limit: 0   # 0 = unlimited (KB/s)
+
+searches:
+  response_limit: 100
+  filters:
+    size_min: 0
